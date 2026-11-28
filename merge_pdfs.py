@@ -1,5 +1,5 @@
 from pathlib import Path
-from PyPDF2 import PdfFileMerger, PdfFileReader  # pip install PyPDF2
+from pypdf import PdfWriter  # pip install pypdf
 
 
 # Define input directory for the pdf files
@@ -23,10 +23,10 @@ keys = set([file.name[:3] for file in pdf_files])
 BASE_FILE_NAME_LENGTH = 20
 
 for key in keys:
-    merger = PdfFileMerger()
+    merger = PdfWriter()
     for file in pdf_files:
         if file.name.startswith(key):
-            merger.append(PdfFileReader(str(file), "rb"))
+            merger.append(str(file))
             if len(file.name) >= BASE_FILE_NAME_LENGTH:
                 base_file_name = file.name
     merger.write(str(pdf_output_dir / base_file_name))
